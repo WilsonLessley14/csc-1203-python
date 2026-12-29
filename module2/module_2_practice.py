@@ -1,12 +1,12 @@
-print('minimum required for the assignment')
-print('10 + 3\n10 - 3\n10 * 3\n10 / 3')
+print('ah... I was supposed to print the actual values of the expression, not the string of the expression itself...')
+print(10 + 3)
+print(10 - 3)
+print(10 * 3)
+print(10 / 3)
 
-print('\na more interesting solution')
+print('\njust for fun, lets use the super unsafe `eval` function')
+
 operators = '+-*/'
-
 for operator in operators:
-    print(f"10 {operator} 3")
-
-
-print('\nlets try list comprehension')
-[print(f"10 {operator} 3") for operator in operators]
+    operation = f"10 {operator} 3"
+    print(operation, " = ", eval(operation))

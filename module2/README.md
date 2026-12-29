@@ -1,6 +1,6 @@
 # Module 2 Practice Exercise
 
-Goal is to print out
+Goal is to print out the results of:
 ```
 10 + 3
 10 - 3
@@ -8,12 +8,11 @@ Goal is to print out
 10 / 3
 ```
 
-This can be accomplished with a simple `print()` invocation. You have to either use `'''` multiline strings, or `\n` newline escape sequence to get the formatting correct. I am sure that there are more complex ways to force the expected formatting within the print, but I don't care much to find them.
+This can be accomplished by simply invoking `print()` 4 times, each with the relative expression.
 
-The solution labeled "A more interesting solution" starts by defining the string `operators = '+-*/'`. We use a for loop to iterate through the `operators` string and interpolate each character into `"10 {operator} 3"`.
+A more fun (but hideously unsafe) solution is to use `eval()`.
+We can construct strings that represent the expressions by defining `operators = '+-*/'` and looping through `operators`.
+each time that we construct a string representation of an expression, `'10 + 3'` for example, we print that string, followed by `' = '`.
+Finally we invoke `eval()` with the string representation of the expression. Eval will attempt to interpret the string as python code.
+Note: eval is extremely unsafe, and should not be used in any situation where a user could arbitrarily define the input to `eval` in any way.
 
-Lastly, I was reading about lists on [w3 schools](https://www.w3schools.com/python/python_lists_loop.asp) when I came across *list comprehension*.
-List comprehension is a shorthand for using a `for` loop to iterate through a list. The syntax is interesting, and allows for concise (if not very readable...) processes on a list. It turns out that you can treat a string like a list, so list comprehension works on strings, too!
-List comprehension reminds me of the suite of array methods that Javascript's standard library offers. I see how you could use list comprehension to recreate thinks like JS's `reduce` or `filter`.
-
-Anyways, my attempt at list comprehension as a solution used the same `operators` string, and works effectively the exact same way as the for loop, just with a unique syntax!
